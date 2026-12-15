@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Static Pyret → C11</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-backend="c11">
+  <header>
+    <h1>Static Pyret → C11 <small>compiled in your browser, as you type</small></h1>
+    <label>Example <select id="example"></select></label>
+    <label>Show
+      <select id="scope">
+        <option value="mine">this program's functions</option>
+        <option value="all">whole C file (with compiled stdlib)</option>
+      </select>
+    </label>
+    <button id="download" disabled>Download .c</button>
+    <span class="spacer"></span>
+    <span class="pill" id="lean"></span>
+    <span id="status" class="busy">Loading…</span>
+  </header>
+  <main>
+    <section class="pane">
+      <div class="pane-head">Pyret source</div>
+      <textarea id="source" spellcheck="false"></textarea>
+    </section>
+    <section class="pane">
+      <div class="pane-head" id="stats"></div>
+      <pre id="code"></pre>
+    </section>
+  </main>
+  <script src="./checker.js"></script>
+  <script src="./static-pyret-browser.js"></script>
+  <script src="./examples.js"></script>
+  <script src="./compiled-view.js"></script>
+</body>
+</html>

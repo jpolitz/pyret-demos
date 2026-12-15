@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Static Pyret → WebAssembly</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-backend="wasm">
+  <header>
+    <h1>Static Pyret → WebAssembly <small>compiled in your browser, as you type</small></h1>
+    <label>Example <select id="example"></select></label>
+    <label>Show
+      <select id="scope">
+        <option value="mine">this program's functions</option>
+        <option value="generated">all generated functions (with stdlib)</option>
+        <option value="all">whole module (with C runtime)</option>
+      </select>
+    </label>
+    <button id="download" disabled>Download .wasm</button>
+    <button id="run" class="primary" disabled>Run</button>
+    <span class="spacer"></span>
+    <span class="pill" id="jspi"></span>
+    <span class="pill" id="lean"></span>
+    <span id="status" class="busy">Loading…</span>
+  </header>
+  <main>
+    <section class="pane">
+      <div class="pane-head">Pyret source</div>
+      <textarea id="source" spellcheck="false"></textarea>
+    </section>
+    <section class="pane">
+      <div class="pane-head" id="stats"></div>
+      <pre id="code"></pre>
+      <pre id="run-output">Press Run to execute the module.</pre>
+    </section>
+  </main>
+  <script src="./checker.js"></script>
+  <script src="./wabt.js"></script>
+  <script src="./static-pyret-browser.js"></script>
+  <script src="./examples.js"></script>
+  <script src="./compiled-view.js"></script>
+</body>
+</html>

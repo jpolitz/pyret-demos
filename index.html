@@ -108,6 +108,22 @@
          code.pyret.org's part. From the <code>vscode-launcher-import</code> experiment.</p>
     </a>
 
+    <a class="card" href="./static-c11/">
+      <h2>Static Pyret &rarr; C11 &mdash; compiled in your browser</h2>
+      <p>Type Static Pyret and see the C11 the native backend emits, function by function, each
+         labeled with the Pyret definition it came from. The view starts with your program's own
+         functions; the whole file includes the compiled standard library. Shows code only
+         (building it needs clang and the native runtime). From the <code>static-native-c11</code>
+         experiment.</p>
+    </a>
+
+    <a class="card" href="./static-wasm/">
+      <h2>Static Pyret &rarr; WebAssembly &mdash; compile, read, run</h2>
+      <p>The WebAssembly backend running in the page: Static Pyret compiled and linked against a
+         precompiled C runtime in TypeScript as you type, shown as WAT, and run with JSPI. From
+         the <code>static-wasm</code> experiment.</p>
+    </a>
+
     <a class="card" href="https://github.com/jpolitz/pyret-lang/releases/tag/pyret-cli-2026-08-15">
       <h2>Pyret CLI &mdash; single-executable downloads</h2>
       <p>Standalone <code>pyret</code> binaries for macOS (arm64/x64), Linux (x64/arm64) and
@@ -131,7 +147,8 @@
       Built from <a href="https://github.com/jpolitz/pyret-lang">jpolitz/pyret-lang</a>
       (<code>lezer</code>, <code>interp-backend</code>, <code>ts-table-types</code>,
       <code>cli-binary</code>, <code>reactor-custom-events</code>,
-      <code>vscode-launcher-import</code>) and
+      <code>vscode-launcher-import</code>, <code>static-native-c11-demo</code>,
+      <code>static-wasm-demo</code>) and
       <a href="https://github.com/jpolitz/pyret">jpolitz/pyret</a> (<code>promise-rederive</code>,
       <code>repartee-repl</code>).
       Each demo directory carries a README with its provenance and rebuild steps.

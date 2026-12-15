@@ -1,0 +1,103 @@
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6b6b70;
+  --rule: #e2e0da;
+  --accent: #8a3b12;
+  --ok: #1f6b3a;
+  --err: #a3201b;
+  --code-bg: #f6f5f1;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel);
+}
+header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+header h1 small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+header label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+select, button {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+button { cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:disabled { opacity: 0.5; cursor: default; }
+.spacer { flex: 1; }
+.pill { font-size: 12px; color: var(--muted); }
+#status.ok { color: var(--ok); }
+#status.err { color: var(--err); }
+#status.busy { color: var(--muted); }
+main {
+  display: grid;
+  grid-template-columns: minmax(320px, 2fr) 3fr;
+  min-height: 0;
+}
+.pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.pane + .pane { border-left: 1px solid var(--rule); }
+.pane-head {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#stats { white-space: normal; }
+textarea#source {
+  flex: 1;
+  border: 0;
+  resize: none;
+  padding: 12px;
+  font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--panel);
+  color: var(--ink);
+  outline: none;
+  tab-size: 2;
+}
+pre#code, pre#run-output {
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  font: 12px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--code-bg);
+}
+pre#code { flex: 1; min-height: 0; }
+pre#run-output {
+  height: 170px;
+  border-top: 1px solid var(--rule);
+  background: #fff;
+  white-space: pre-wrap;
+}
+pre.error { color: var(--err); white-space: pre-wrap; }
+.h-pyret { color: #fff; background: var(--accent); border-radius: 3px; padding: 0 3px; }
+.h-com { color: #8a8a8e; font-style: italic; }
+.h-str { color: #2b6a3f; }
+.h-kw { color: #7a2d8c; font-weight: 600; }
+.h-ctl { color: #7a2d8c; font-weight: 600; }
+.h-ty { color: #1f5f8b; }
+.h-fn { color: #9a4a00; }
+.h-op { color: #1f5f8b; }
+.h-num { color: #a1561b; }
